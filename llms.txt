@@ -6,7 +6,7 @@ JNS Studio is de freelance webstudio van Kobe Janssens uit België. Diensten: we
 
 ## Pagina's
 
-- [Home](https://www.jns-studio.be/): overzicht van uitgelicht werk, diensten, werkwijze en contactgegevens.
+- [Home](https://jns-studio.be/): overzicht van uitgelicht werk, diensten, werkwijze en contactgegevens.
 
 ## Contact
 
