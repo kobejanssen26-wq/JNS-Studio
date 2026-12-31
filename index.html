@@ -3,14 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kobe Janssens — websites en apps op maat | JNS. Studio</title>
-<meta name="description" content="Portfolio van Kobe Janssens (JNS. Studio): websites en web-apps op maat, van ontwerp tot online. Bekijk VIBIN en het kunstportfolio van Jasmien.">
+<title>Kobe Janssens — websites en apps | JNS. Studio</title>
+<meta name="description" content="Kobe Janssens (JNS. Studio) ontwerpt en bouwt websites en web-apps op maat. Bekijk VIBIN en het kunstportfolio van Jasmien.">
 <link rel="canonical" href="https://jns-studio.be/">
 <meta name="robots" content="index, follow">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JNS. Studio">
-<meta property="og:title" content="Kobe Janssens — websites en apps op maat | JNS. Studio">
+<meta property="og:title" content="Kobe Janssens — websites en apps | JNS. Studio">
 <meta property="og:description" content="Websites en web-apps op maat, van ontwerp tot online.">
 <meta property="og:url" content="https://jns-studio.be/">
 <meta property="og:image" content="https://jns-studio.be/og-image.png">
@@ -18,369 +17,338 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="nl_BE">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" type="image/png" href="favicon.png">
-<meta name="theme-color" content="#F6F5F2">
+<meta name="theme-color" content="#1b3cff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-<script>
-  // Thema vóór het tekenen zetten, zodat de pagina niet flitst.
-  (function(){
-    var t; try{ t = localStorage.getItem('jns_theme'); }catch(e){}
-    if(!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.dataset.theme = t;
-    document.documentElement.classList.add('js');
-  })();
-</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-  :root{
-    --bg:#F6F5F2; --surface:#FFFFFF; --line:#E3E1DB;
-    --text:#14141A; --muted:#62616B; --accent:#1F55F0; --accent-hover:#1743C4;
-    --display:'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-    --shadow:0 30px 60px -30px rgba(20,20,26,.35);
-  }
-  [data-theme="dark"]{
-    --bg:#0C0C10; --surface:#15151B; --line:#282832;
-    --text:#F4F3EF; --muted:#A2A1AD; --accent:#5B84FF; --accent-hover:#7C9DFF;
-    --shadow:0 30px 60px -30px rgba(0,0,0,.8);
-  }
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; scroll-padding-top:84px; }
-  body{ background:var(--bg); color:var(--text); font:400 1rem/1.65 'Inter', system-ui, sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
-  img{ display:block; max-width:100%; height:auto; }
-  a{ color:inherit; text-decoration:none; }
-  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
-  ::selection{ background:var(--accent); color:#fff; }
-  h1,h2,h3{ font-family:var(--display); line-height:1.08; letter-spacing:-.025em; text-wrap:balance; }
-  h2{ font-size:clamp(2rem,4.4vw,3.1rem); font-weight:700; }
-  .wrap{ max-width:1160px; margin:0 auto; padding:0 28px; }
-  .skip{ position:absolute; left:-999px; }
-  .skip:focus{ left:16px; top:16px; z-index:99; background:var(--surface); padding:10px 14px; border-radius:8px; }
+:root{ --blue:#1b3cff; --ink:#0b0b10; --paper:#eeece4; --night:#10132a; --lime:#c2f53a; --wine:#63303d; --cream:#f3e9da; --butter:#ecd985; --pad:clamp(18px,4vw,56px); }
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--ink); color:var(--paper); font:400 1.05rem/1.55 'Archivo', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; }
+img{ display:block; max-width:100%; }
+:focus-visible{ outline:3px solid var(--lime); outline-offset:4px; }
+.big{ font-weight:900; font-stretch:62%; text-transform:uppercase; line-height:.84; letter-spacing:-.005em; }
 
-  /* nav */
-  header{ position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-  nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; height:68px; }
-  .brand{ display:flex; align-items:center; gap:10px; font:800 1.15rem var(--display); letter-spacing:-.02em; white-space:nowrap; }
-  .brand img{ width:34px; height:34px; }
-  .brand i{ font-style:normal; color:var(--accent); }
-  .links{ display:flex; gap:30px; font-size:.93rem; font-weight:500; color:var(--muted); }
-  .links a:hover{ color:var(--text); }
-  .nav-right{ display:flex; align-items:center; gap:10px; }
-  .icon-btn{ width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:transparent; color:var(--text); cursor:pointer; display:grid; place-items:center; }
-  .icon-btn:hover{ border-color:var(--text); }
+header{ position:fixed; inset:0 0 auto; z-index:30; display:flex; justify-content:space-between; align-items:center; padding:16px var(--pad); background:var(--hbg,var(--blue)); color:var(--hfg,#fff); transition:background .25s, color .25s, transform .35s; font-weight:700; font-size:.95rem; }
+header a{ text-decoration:none; }
+header nav{ display:flex; gap:clamp(16px,3vw,36px); }
+header nav a:hover{ text-decoration:underline; text-underline-offset:5px; }
+.mark{ display:inline-flex; align-items:flex-start; gap:3px; font-weight:900; font-size:1.25rem; }
+.mark i{ width:7px; height:7px; background:currentColor; margin-top:6px; }
+header.weg{ transform:translateY(-100%); }
+header:focus-within{ transform:none; }
 
-  .btn{ display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:100px; font-weight:600; font-size:.95rem; border:1px solid transparent; transition:background .2s, border-color .2s, transform .2s; }
-  .btn:hover{ transform:translateY(-2px); }
-  .btn-primary{ background:var(--accent); color:#fff; }
-  .btn-primary:hover{ background:var(--accent-hover); }
-  .btn-ghost{ border-color:var(--line); }
-  .btn-ghost:hover{ border-color:var(--text); }
-  nav .btn{ padding:9px 18px; font-size:.88rem; }
+/* hero */
+.hero{ background:var(--blue); color:#fff; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:100px var(--pad) 28px; overflow:hidden; }
+.name{ flex:1; display:flex; flex-direction:column; justify-content:center; user-select:none; }
+.line{ display:flex; justify-content:space-between; white-space:nowrap; line-height:.82; font-weight:900; font-stretch:100%; text-transform:uppercase; font-size:13vw; }
+.line span{ display:inline-block; font-variation-settings:'wdth' var(--w,100), 'wght' var(--g,900); }
+.js .line span{ animation:up .9s cubic-bezier(.2,.9,.2,1) both; animation-delay:calc(var(--i)*45ms); }
+@keyframes up{ from{ transform:translateY(.5em); opacity:0; } }
+.hero-foot{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; border-top:2px solid #fff; padding-top:18px; }
+.hero-foot p{ font-size:clamp(1.15rem,2.1vw,1.7rem); font-weight:500; max-width:28ch; line-height:1.25; }
+.down{ font-weight:800; text-decoration:none; display:flex; align-items:center; gap:12px; }
+.down b{ display:grid; place-items:center; width:54px; height:54px; background:#fff; color:var(--blue); font-size:1.5rem; transition:transform .4s; }
+.down:hover b{ transform:rotate(90deg); }
 
-  /* hero */
-  .hero{ padding:88px 0 96px; position:relative; }
-  .hero::before{ content:''; position:absolute; inset:0; pointer-events:none;
-    background-image:radial-gradient(var(--line) 1px, transparent 1px); background-size:26px 26px;
-    -webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 30%, #000, transparent); mask-image:radial-gradient(ellipse 70% 70% at 70% 30%, #000, transparent); }
-  .hero .wrap{ display:grid; grid-template-columns:1fr 1.05fr; gap:56px; align-items:center; position:relative; }
-  .pill{ display:inline-flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--surface); border-radius:100px; padding:6px 14px; font-size:.82rem; font-weight:500; color:var(--muted); }
-  .pill .dot{ width:8px; height:8px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.18); }
-  h1{ font-size:clamp(2.5rem,5vw,3.8rem); font-weight:800; margin:22px 0 22px; }
-  h1 em{ font-style:normal; color:var(--accent); }
-  .lead{ font-size:1.12rem; color:var(--muted); max-width:46ch; }
-  .actions{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+/* uitzoomend beeld */
+.zoom{ height:220vh; background:var(--blue); position:relative; }
+.zoom .pin{ position:sticky; top:0; height:100svh; overflow:hidden; display:grid; place-items:center; }
+.zoom .frame{ width:100vw; height:100svh; background:var(--wine); overflow:hidden; transform:scale(var(--s,1)) rotate(var(--r,0deg)); will-change:transform; box-shadow:0 40px 120px rgba(0,0,30,.5); }
+.zoom .frame picture, .zoom .frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.zoom .cap{ position:absolute; left:var(--pad); bottom:24px; font-weight:800; background:#fff; color:var(--ink); padding:10px 16px; opacity:var(--o,0); }
 
-  .stack{ position:relative; padding:0 0 70px; }
-  .browser{ background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); }
-  .browser .bar{ display:flex; align-items:center; gap:6px; padding:10px 14px; border-bottom:1px solid var(--line); }
-  .browser .bar b{ width:9px; height:9px; border-radius:50%; background:var(--line); }
-  .browser .bar span{ margin-left:10px; font-size:.74rem; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .browser img{ width:100%; aspect-ratio:16/10; object-fit:cover; }
-  .stack .browser:first-child{ width:88%; }
-  .stack .browser:last-child{ position:absolute; width:66%; right:0; bottom:0; }
+/* vibin */
+.vibin{ background:var(--night); padding:clamp(90px,12vw,170px) var(--pad); overflow:hidden; }
+.vibin h2{ font-size:34vw; color:var(--lime); transform:translateX(var(--x,0)); }
+.duo{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,7vw,110px); align-items:center; margin-top:clamp(40px,6vw,90px); max-width:1250px; margin-inline:auto; }
+.duo h3{ font-size:clamp(2.4rem,5.4vw,5rem); margin-bottom:26px; }
+.duo p{ max-width:44ch; color:#c9cbe0; }
+.meta{ margin:28px 0 34px; font-size:.95rem; color:#fff; border-left:4px solid var(--lime); padding-left:16px; }
+.act{ display:inline-block; font-weight:800; font-size:1.15rem; text-decoration:none; border-bottom:4px solid currentColor; padding-bottom:4px; transition:padding .25s; }
+.act:hover{ padding-right:26px; }
 
-  /* secties */
-  section{ padding:104px 0; }
-  .alt{ background:var(--surface); border-block:1px solid var(--line); }
-  .head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:18px 40px; margin-bottom:56px; }
-  .head p{ color:var(--muted); max-width:40ch; }
-  .kicker{ font-size:.78rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+.play{ justify-self:center; width:min(340px,100%); text-align:center; }
+.deck{ position:relative; height:440px; }
+.card{ position:absolute; inset:0; border-radius:28px; padding:28px; display:flex; flex-direction:column; justify-content:flex-end; text-align:left; touch-action:pan-y; cursor:grab; box-shadow:0 30px 60px -20px rgba(0,0,0,.7); transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; color:var(--ink); }
+.card:active{ cursor:grabbing; }
+.card strong{ font-size:3.4rem; }
+.card em{ font-style:normal; font-weight:700; }
+.card svg{ position:absolute; top:28px; left:28px; width:72px; height:72px; }
+.match{ position:absolute; inset:0; border-radius:28px; background:var(--lime); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; opacity:0; pointer-events:none; transform:scale(.7); transition:.5s cubic-bezier(.2,1.5,.3,1); }
+.match.on{ opacity:1; transform:none; pointer-events:auto; }
+.match strong{ font-size:5rem; }
+.duo .match p{ color:var(--ink); font-weight:600; text-align:center; }
+.btns{ display:flex; justify-content:center; gap:18px; margin-top:26px; }
+.btns button, .match button{ font:800 1rem 'Archivo',sans-serif; cursor:pointer; border:2px solid #fff; background:transparent; color:#fff; border-radius:100px; padding:12px 26px; }
+.btns button:last-child{ background:var(--lime); border-color:var(--lime); color:var(--ink); }
+.match button{ border-color:var(--ink); color:var(--ink); }
+.hint{ font-size:.85rem; color:#8f93b5; margin-top:16px; }
 
-  /* projecten */
-  .project{ display:grid; grid-template-columns:1.25fr 1fr; border-radius:24px; overflow:hidden; color:var(--p-text); background:var(--p-bg); }
-  .project + .project{ margin-top:36px; }
-  .project .visual{ position:relative; padding:44px 44px 0; align-self:end; }
-  .project .visual .shot{ border-radius:12px 12px 0 0; width:100%; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
-  .project .visual .phone{ position:absolute; width:23%; right:18px; bottom:-24px; border-radius:20px; border:5px solid #08080B; box-shadow:0 24px 50px -16px rgba(0,0,0,.65); }
-  .project .info{ padding:52px 48px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-  .project h3{ font-size:clamp(1.8rem,3vw,2.4rem); font-weight:800; margin:10px 0 16px; }
-  .project .type{ font-size:.76rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--p-accent); }
-  .project p{ opacity:.82; font-size:.98rem; }
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:24px 0 30px; }
-  .chips li{ font-size:.78rem; font-weight:500; border:1px solid color-mix(in srgb, var(--p-text) 25%, transparent); border-radius:100px; padding:4px 12px; }
-  .project .btn{ background:var(--p-accent); color:var(--p-bg); }
-  .vibin{ --p-bg:#111427; --p-text:#F4F6FF; --p-accent:#BCF23A; }
-  .jasmien{ --p-bg:#6B3441; --p-text:#F4EADD; --p-accent:#EBDA8C; }
-  .jasmien .visual{ order:2; }
+/* jasmien */
+.jas{ background:var(--wine); color:var(--cream); position:relative; }
+.jas .pin{ position:sticky; top:0; height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; gap:5vh; }
+.track{ display:flex; gap:clamp(16px,2.5vw,36px); padding:0 var(--pad); width:max-content; align-items:center; transform:translateX(var(--x,0)); will-change:transform; }
+.intro{ width:min(520px,82vw); flex:none; }
+.intro h2{ font-size:clamp(3.6rem,8vw,7.5rem); margin-bottom:24px; }
+.intro p{ margin-bottom:28px; max-width:42ch; }
+.intro .act{ color:var(--butter); }
+.track figure{ flex:none; width:min(780px,82vw); }
+.track figure img{ width:100%; height:auto; aspect-ratio:16/10; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); }
+.track figcaption{ margin-top:12px; font-weight:700; color:var(--butter); }
+.track figure:nth-of-type(even){ translate:0 3vh; }
+.track figure:nth-of-type(odd){ translate:0 -3vh; }
 
-  /* diensten */
-  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .service{ border:1px solid var(--line); border-radius:18px; padding:30px; background:var(--bg); }
-  .service svg{ width:30px; height:30px; color:var(--accent); margin-bottom:22px; }
-  .service h3{ font-size:1.3rem; margin-bottom:10px; }
-  .service p{ color:var(--muted); font-size:.95rem; }
+/* diensten */
+.what{ background:var(--paper); color:var(--ink); padding:clamp(90px,11vw,160px) 0 0; }
+.what > h2{ padding:0 var(--pad); font-size:clamp(3rem,9vw,8.5rem); max-width:12ch; margin-bottom:60px; }
+.row{ display:grid; grid-template-columns:1.2fr 1fr; gap:20px; align-items:center; padding:36px var(--pad); border-top:2px solid var(--ink); background:linear-gradient(var(--blue),var(--blue)) no-repeat left bottom/100% 0; transition:background-size .35s, color .2s; }
+.row:hover{ background-size:100% 100%; color:#fff; }
+.row h3{ font-size:clamp(2.6rem,7vw,6.4rem); transition:font-stretch .35s; }
+.row:hover h3{ font-stretch:90%; }
+.row p{ max-width:42ch; font-weight:500; }
 
-  /* aanpak */
-  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; list-style:none; counter-reset:s; }
-  .steps li{ counter-increment:s; border-top:2px solid var(--line); padding-top:22px; }
-  .steps li::before{ content:"0" counter(s); display:block; font:800 2rem var(--display); color:var(--accent); margin-bottom:12px; }
-  .steps h3{ font-size:1.15rem; margin-bottom:8px; }
-  .steps p{ color:var(--muted); font-size:.93rem; }
+/* over */
+.story{ background:var(--paper); color:var(--ink); padding:clamp(90px,12vw,180px) var(--pad); border-top:2px solid var(--ink); }
+.story blockquote{ font-size:clamp(1.8rem,4.2vw,3.8rem); line-height:1.12; font-weight:600; font-stretch:80%; max-width:24ch; }
+.story blockquote span{ transition:color .3s; }
+.js .story blockquote span{ color:#c9c6bb; }
+.js .story blockquote span.lit{ color:var(--ink); }
+.story p{ margin-top:40px; max-width:48ch; }
 
-  /* over */
-  .about{ display:grid; grid-template-columns:1fr 1.3fr; gap:56px; align-items:start; }
-  .about blockquote{ font:500 clamp(1.2rem,2vw,1.5rem)/1.5 var(--display); letter-spacing:-.01em; }
-  .about blockquote + p{ margin-top:22px; color:var(--muted); }
+/* contact */
+.end{ background:var(--blue); color:#fff; min-height:90svh; padding:clamp(90px,11vw,160px) var(--pad) 26px; display:flex; flex-direction:column; justify-content:space-between; gap:60px; }
+.end h2{ font-size:clamp(4rem,17vw,17rem); }
+.mail{ font-size:clamp(1.5rem,5vw,4.4rem); font-weight:800; font-stretch:80%; text-decoration:none; border-bottom:4px solid #fff; align-self:flex-start; overflow-wrap:anywhere; }
+.mail:hover{ background:#fff; color:var(--blue); }
+footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:.9rem; font-weight:600; }
 
-  /* contact + footer */
-  .contact{ background:#111116; color:#fff; border-radius:28px; padding:84px 32px; text-align:center; position:relative; overflow:hidden; }
-  .contact::after{ content:''; position:absolute; width:120px; height:120px; background:#1F55F0; right:-30px; top:-30px; transform:rotate(14deg); }
-  .contact h2{ max-width:18ch; margin:0 auto 16px; }
-  .contact p{ color:#A9A8B3; margin-bottom:32px; }
-  .contact .actions{ justify-content:center; margin:0; }
-  .contact .btn-primary{ background:#1F55F0; }
-  .contact .btn-ghost{ border-color:#383842; background:transparent; color:#fff; font-family:inherit; cursor:pointer; }
-  footer{ padding:40px 0; border-top:1px solid var(--line); color:var(--muted); font-size:.86rem; }
-  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
-  footer a:hover{ color:var(--text); }
-
-  .js .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
-  .js .reveal.in{ opacity:1; transform:none; }
-
-  @media (max-width:980px){
-    .hero .wrap, .project, .about{ grid-template-columns:1fr; }
-    .hero{ padding:56px 0 72px; }
-    .project .info{ padding:56px 30px 40px; }
-    .project .visual{ order:0; padding:28px 28px 0; }
-    .grid3{ grid-template-columns:1fr; }
-    .steps{ grid-template-columns:1fr 1fr; }
-    section{ padding:76px 0; }
-  }
-  @media (max-width:720px){
-    .links, nav .btn{ display:none; }
-    .wrap{ padding:0 20px; }
-    .steps{ grid-template-columns:1fr; }
-    .project .visual{ padding:20px 20px 0; }
-    .project .visual .phone{ right:8px; border-width:3px; border-radius:12px; }
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{ scroll-behavior:auto; }
-    .js .reveal{ opacity:1; transform:none; transition:none; }
-    .btn{ transition:none; }
-  }
+@media (max-width:860px){
+  .duo, .row{ grid-template-columns:1fr; }
+  .hero-foot .down span{ display:none; }
+  header nav a:nth-child(2){ display:none; }
+}
+/* zonder beweging: alles gewoon onder elkaar */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .js .line span{ animation:none; }
+  .zoom{ height:auto; } .zoom .pin{ position:static; } .zoom .cap{ opacity:1; }
+  .jas{ height:auto !important; } .jas .pin{ position:static; height:auto; padding:90px 0; }
+  .track{ flex-direction:column; width:auto; transform:none; }
+  .js .story blockquote span{ color:var(--ink); }
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#werk">Naar het werk</a>
-
 <header>
-  <nav class="wrap" aria-label="Hoofdmenu">
-    <a href="#top" class="brand"><img src="logo-icon.png" alt="" width="34" height="34"><span>JNS<i>.</i> Studio</span></a>
-    <div class="links">
-      <a href="#werk">Werk</a>
-      <a href="#diensten">Diensten</a>
-      <a href="#aanpak">Aanpak</a>
-      <a href="#over">Over mij</a>
-    </div>
-    <div class="nav-right">
-      <button class="icon-btn" id="theme" type="button" aria-label="Wissel tussen licht en donker">
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-      </button>
-      <a class="btn btn-primary" href="#contact">Contact</a>
-    </div>
-  </nav>
+  <a href="#top" class="mark" aria-label="JNS Studio, naar boven">JNS<i></i></a>
+  <nav aria-label="Hoofdmenu"><a href="#vibin">VIBIN</a><a href="#jasmien">Jasmien</a><a href="#contact">Contact</a></nav>
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <span class="pill"><span class="dot"></span>Beschikbaar voor nieuwe projecten</span>
-        <h1>Websites en apps die <em>bij jou</em> passen.</h1>
-        <p class="lead">Ik ben Kobe Janssens, webdeveloper uit België. Ik ontwerp en bouw op maat, van het eerste idee tot alles online staat. Zonder sjablonen.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#werk">Bekijk mijn werk</a>
-          <a class="btn btn-ghost" href="#contact">Plan een kennismaking</a>
+<section class="hero">
+  <h1 class="name" aria-label="Kobe Janssens">
+    <span class="line" aria-hidden="true">Kobe</span>
+    <span class="line" aria-hidden="true">Janssens</span>
+  </h1>
+  <div class="hero-foot">
+    <p>Ik ontwerp en bouw websites en apps. Vanuit België, onder de naam JNS Studio.</p>
+    <a class="down" href="#werk"><span>Kijk maar</span><b aria-hidden="true">↓</b></a>
+  </div>
+</section>
+
+<section class="zoom" id="werk" aria-label="Voorbeeld van mijn werk">
+  <div class="pin">
+    <div class="frame"><picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/jasmien-mobiel.webp"><img src="assets/jasmien-desktop.webp" alt="Het portfolio van Jasmien, een website die ik bouwde" width="1600" height="1000"></picture></div>
+    <div class="cap">Portfolio Jasmien — door mij gebouwd</div>
+  </div>
+</section>
+
+<section class="vibin" id="vibin">
+  <h2 class="big">Vibin</h2>
+  <div class="duo">
+    <div>
+      <h3 class="big">Swipen tot iedereen ja zegt.</h3>
+      <p>VIBIN is mijn eigen app om samen iets te plannen. Je groep swipet op activiteiten en er is pas een match als iedereen het ziet zitten. Daarna volgt het plan: wat, wanneer, waar, de prijs en waar mogelijk een boekingslink.</p>
+      <p class="meta">In ontwikkeling · React, TypeScript, Cloudflare Workers · 4 talen</p>
+      <a class="act" href="https://vibin.be" target="_blank" rel="noopener">Naar vibin.be</a>
+    </div>
+    <div class="play">
+      <div class="deck" id="deck">
+        <div class="match" id="match" role="status">
+          <strong class="big">Match!</strong>
+          <p id="matchtext"></p>
+          <button type="button" id="again">Nog eens</button>
         </div>
       </div>
-      <div class="stack" aria-hidden="true">
-        <div class="browser">
-          <div class="bar"><b></b><b></b><b></b><span>vibin.be</span></div>
-          <img src="assets/vibin-desktop.webp" alt="" width="1600" height="1000">
-        </div>
-        <div class="browser">
-          <div class="bar"><b></b><b></b><b></b><span>Portfolio — Jasmien</span></div>
-          <img src="assets/jasmien-desktop.webp" alt="" width="1600" height="1000">
-        </div>
-      </div>
+      <div class="btns"><button type="button" id="no">Nee</button><button type="button" id="yes">Zin in</button></div>
+      <p class="hint">Probeer het: sleep de kaart. Dit is een mini-demo.</p>
     </div>
   </div>
+</section>
 
-  <section id="werk">
-    <div class="wrap">
-      <div class="head reveal">
-        <div><div class="kicker">Werk</div><h2>Uitgelichte projecten</h2></div>
-        <p>Twee heel verschillende projecten, elk met een eigen gezicht.</p>
+<section class="jas" id="jasmien">
+  <div class="pin">
+    <div class="track" id="track">
+      <div class="intro">
+        <h2 class="big">Portfolio Jasmien</h2>
+        <p>Een online expo voor beeldend werk, van olieverf tot muurbehang. Vijf categorieën, zestien onderdelen, in het Nederlands en Engels. Ontworpen door Jasmien, gebouwd door mij.</p>
+        <a class="act" href="https://beamish-conkies-35ad61.netlify.app/nl/" target="_blank" rel="noopener">Bekijk de site</a>
       </div>
-
-      <article class="project vibin reveal">
-        <div class="visual">
-          <img class="shot" src="assets/vibin-desktop.webp" alt="Startpagina van vibin.be" width="1600" height="1000" loading="lazy">
-          <img class="phone" src="assets/vibin-mobiel.webp" alt="VIBIN op een gsm" width="600" height="1298" loading="lazy">
-        </div>
-        <div class="info">
-          <span class="type">Eigen product · web-app in ontwikkeling</span>
-          <h3>VIBIN</h3>
-          <p>Een app om samen iets te plannen. Iedereen in de groep swipet op activiteiten, en er is pas een match als iedereen het ziet zitten. Daarna volgt het volledige plan: activiteit, tijdstip, plaats, prijs en waar mogelijk een boekingslink.</p>
-          <ul class="chips" aria-label="Techniek">
-            <li>React</li><li>TypeScript</li><li>Cloudflare Workers</li><li>D1-database</li><li>4 talen</li>
-          </ul>
-          <a class="btn" href="https://vibin.be" target="_blank" rel="noopener">Naar vibin.be ↗</a>
-        </div>
-      </article>
-
-      <article class="project jasmien reveal">
-        <div class="visual">
-          <img class="shot" src="assets/jasmien-desktop.webp" alt="Startpagina van het portfolio van Jasmien" width="1600" height="1000" loading="lazy">
-          <img class="phone" src="assets/jasmien-mobiel.webp" alt="Het portfolio van Jasmien op een gsm" width="600" height="1298" loading="lazy">
-        </div>
-        <div class="info">
-          <span class="type">Kunstportfolio · website</span>
-          <h3>Portfolio Jasmien</h3>
-          <p>Een online expo voor beeldend werk: schilderen, waarnemingstekenen, architectuur, grafische kunst en meer. Vijf categorieën, zestien onderdelen, in het Nederlands en het Engels. Ontworpen door Jasmien, gebouwd door mij.</p>
-          <ul class="chips" aria-label="Kenmerken">
-            <li>Ontwerp op maat</li><li>NL + EN</li><li>Fotogalerij</li><li>Gsm-vriendelijk</li>
-          </ul>
-          <a class="btn" href="https://beamish-conkies-35ad61.netlify.app/nl/" target="_blank" rel="noopener">Bekijk de site ↗</a>
-        </div>
-      </article>
+      <figure><img src="assets/jasmien-desktop.webp" alt="Startpagina" width="1600" height="1000"><figcaption>Startpagina</figcaption></figure>
+      <figure><img src="assets/j-werk.webp" alt="Overzicht van het werk" width="1200" height="750"><figcaption>Al het werk</figcaption></figure>
+      <figure><img src="assets/j-behang.webp" alt="Pagina over muurbehang" width="1200" height="750"><figcaption>Muurbehang</figcaption></figure>
+      <figure><img src="assets/j-paviljoen.webp" alt="Pagina over de maquette van een paviljoen" width="1200" height="750"><figcaption>Paviljoen</figcaption></figure>
+      <figure><img src="assets/j-lino.webp" alt="Pagina met linodrukken" width="1200" height="750"><figcaption>Linodrukken</figcaption></figure>
+      <figure><img src="assets/j-over.webp" alt="Pagina over de maker" width="1200" height="750"><figcaption>Over de maker</figcaption></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="diensten" class="alt">
-    <div class="wrap">
-      <div class="head reveal">
-        <div><div class="kicker">Diensten</div><h2>Wat ik voor je doe</h2></div>
-        <p>Voor bedrijven, zelfstandigen, horeca, sportclubs, artiesten en iedereen die online wil opvallen.</p>
-      </div>
-      <div class="grid3">
-        <div class="service reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
-          <h3>Websites op maat</h3>
-          <p>Van portfolio tot bedrijfssite of boekingspagina, met een ontwerp dat bij jouw verhaal past en goed werkt op elke gsm.</p>
-        </div>
-        <div class="service reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
-          <h3>Web-apps</h3>
-          <p>Meer nodig dan een paar pagina's? Accounts, een database, meldingen of een eigen beheerpaneel.</p>
-        </div>
-        <div class="service reveal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3M4 13a8 8 0 0 0 14.3 4.3M5 3v4h4M19 21v-4h-4"/></svg>
-          <h3>Onderhoud</h3>
-          <p>Teksten aanpassen, iets toevoegen of een foutje oplossen: ook na de livegang kan je bij mij terecht.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="what">
+  <h2 class="big">Wat kan ik voor je maken?</h2>
+  <div class="row"><h3 class="big">Websites</h3><p>Portfolio, bedrijfssite of boekingspagina. Ontworpen rond jouw verhaal en goed op elke gsm.</p></div>
+  <div class="row"><h3 class="big">Web-apps</h3><p>Met accounts, een database, meldingen of een eigen beheerpaneel.</p></div>
+  <div class="row"><h3 class="big">Onderhoud</h3><p>Ook na de livegang pas ik teksten aan, voeg ik iets toe of los ik een fout op.</p></div>
+</section>
 
-  <section id="aanpak">
-    <div class="wrap">
-      <div class="head reveal">
-        <div><div class="kicker">Aanpak</div><h2>Zo verloopt een project</h2></div>
-        <p>Vier stappen, van eerste gesprek tot livegang.</p>
-      </div>
-      <ol class="steps">
-        <li class="reveal"><h3>Kennismaking</h3><p>We bespreken wie je bent, wat je nodig hebt en wat je site moet doen: meer aanvragen, meer verkoop of een sterke eerste indruk.</p></li>
-        <li class="reveal"><h3>Ontwerp</h3><p>Ik werk een visuele richting uit die bij jouw merk of project past.</p></li>
-        <li class="reveal"><h3>Bouw</h3><p>Van ontwerp naar een werkende, snelle site die op elk scherm klopt.</p></li>
-        <li class="reveal"><h3>Livegang &amp; nazorg</h3><p>We zetten de site online en ik blijf beschikbaar voor aanpassingen.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="over" class="alt">
-    <div class="wrap about">
-      <div class="reveal"><div class="kicker">Over mij</div><h2>Begonnen in de zetel</h2></div>
-      <div class="reveal">
-        <blockquote>Op mijn 12e ben ik begonnen met coderen. Ik zat beneden in de zetel een tutorial te volgen en was helemaal blij toen ik aan mama kon laten zien dat ik een afbeelding op een webpagina kon tonen.</blockquote>
-        <p>Nu is dat maar één regel code en lijkt het niets bijzonders meer. Dat gevoel van iets maken dat werkt, en het aan iemand kunnen tonen, is er nog altijd.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="wrap">
-      <div class="contact reveal">
-        <h2>Een idee voor een site of app?</h2>
-        <p>Vertel me kort wat je in gedachten hebt, dan neem ik contact met je op.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:contact@jns-studio.be">contact@jns-studio.be</a>
-          <button class="btn btn-ghost" id="copy" type="button" aria-live="polite">Kopieer e-mailadres</button>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="story">
+  <blockquote id="quote">Op mijn 12e zat ik beneden in de zetel een tutorial te volgen. Ik was helemaal blij toen ik aan mama kon laten zien dat er een afbeelding op mijn webpagina stond.</blockquote>
+  <p>Nu is dat maar één regel code. Dat gevoel van iets maken dat werkt, en het aan iemand kunnen tonen, is er nog altijd.</p>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="year">2026</span> JNS. Studio — Kobe Janssens</span>
-    <a href="#top">Terug naar boven ↑</a>
-  </div>
-</footer>
+<section class="end" id="contact">
+  <h2 class="big">Jouw idee?</h2>
+  <p>Vertel me kort wat je in gedachten hebt. Een half idee is genoeg om te beginnen.</p>
+  <a class="mail" href="mailto:contact@jns-studio.be">contact@jns-studio.be</a>
+  <footer><span>© 2026 JNS. Studio — Kobe Janssens</span><a href="#top">Naar boven ↑</a></footer>
+</section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "JNS. Studio",
-  "url": "https://jns-studio.be/",
-  "image": "https://jns-studio.be/og-image.png",
-  "description": "Websites en web-apps op maat.",
-  "email": "contact@jns-studio.be",
-  "founder": { "@type": "Person", "name": "Kobe Janssens" },
-  "areaServed": "BE"
-}
-</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"JNS. Studio","url":"https://jns-studio.be/","image":"https://jns-studio.be/og-image.png","email":"contact@jns-studio.be","founder":{"@type":"Person","name":"Kobe Janssens"},"areaServed":"BE"}</script>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp = function(v){ return Math.max(0, Math.min(1, v)); };
 
-  document.getElementById('theme').addEventListener('click', function(){
-    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try{ localStorage.setItem('jns_theme', next); }catch(e){}
+  /* ---- naam: letters die op de muis reageren ---- */
+  var letters = [], lines = document.querySelectorAll('.line'), n = 0;
+  lines.forEach(function(line){
+    var word = line.textContent; line.textContent = '';
+    word.split('').forEach(function(c){
+      var s = document.createElement('span'); s.textContent = c; s.style.setProperty('--i', n++);
+      line.appendChild(s); letters.push({el:s, w:100, x:0, y:0});
+    });
   });
+  function fit(){
+    lines.forEach(function(line){
+      letters.forEach(function(l){ l.el.style.setProperty('--w',100); });
+      line.style.fontSize = '100px';
+      var sum = 0; [].forEach.call(line.children, function(s){ sum += s.offsetWidth; });
+      line.style.fontSize = Math.min(line.clientWidth / sum * 99, innerHeight * .4) + 'px';
+    });
+    letters.forEach(function(l){ var r = l.el.getBoundingClientRect(); l.x = r.left + r.width/2; l.y = r.top + scrollY + r.height/2; });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+  addEventListener('resize', fit);
+  var mx = -1e4, my = -1e4, last = 0;
+  addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; last = performance.now(); }, {passive:true});
+  function type(t){
+    if(scrollY < innerHeight){
+      var idle = t - last > 2500;
+      var px = idle ? (Math.sin(t/1100)*.5+.5)*innerWidth : mx;
+      var py = idle ? innerHeight*.45 : my + scrollY;
+      letters.forEach(function(l){
+        var near = clamp(1 - Math.hypot(px - l.x, (py - l.y)*.8) / (innerWidth*.28 + 80));
+        l.w += (100 - 38*near - l.w) * .12;
+        l.el.style.setProperty('--w', l.w.toFixed(1));
+        l.el.style.setProperty('--g', Math.round(900 - (100 - l.w)*11));
+      });
+    }
+    requestAnimationFrame(type);
+  }
+  if(!still) requestAnimationFrame(type);
 
-  document.getElementById('copy').addEventListener('click', function(){
-    var btn = this;
-    navigator.clipboard.writeText('contact@jns-studio.be').then(function(){
-      btn.textContent = 'Gekopieerd ✓';
-      setTimeout(function(){ btn.textContent = 'Kopieer e-mailadres'; }, 2000);
-    }, function(){ btn.textContent = 'Kopiëren lukt niet'; });
-  });
+  /* ---- scroll: uitzoomen, grote titel, galerij, citaat ---- */
+  var zoom = document.querySelector('.zoom'), frame = zoom.querySelector('.frame'), cap = zoom.querySelector('.cap');
+  var title = document.querySelector('.vibin h2');
+  var jas = document.getElementById('jasmien'), track = document.getElementById('track');
+  var quote = document.getElementById('quote');
+  quote.innerHTML = quote.textContent.split(' ').map(function(w){ return '<span>'+w+'</span>'; }).join(' ');
+  var words = quote.querySelectorAll('span');
+  function size(){ if(!still) jas.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
+  var header = document.querySelector('header');
+  var zones = [['.hero','#1b3cff','#fff'],['.zoom','#1b3cff','#fff'],['.vibin','#10132a','#fff'],['.jas','#63303d','#f3e9da'],['.what','#eeece4','#0b0b10'],['.story','#eeece4','#0b0b10'],['.end','#1b3cff','#fff']]
+    .map(function(z){ return {el:document.querySelector(z[0]), bg:z[1], fg:z[2]}; });
+  function scroll(){
+    var vh = innerHeight;
+    zones.forEach(function(z){ var b = z.el.getBoundingClientRect(); if(b.top <= 34 && b.bottom > 34){
+      header.style.setProperty('--hbg', z.bg); header.style.setProperty('--hfg', z.fg);
+      header.classList.toggle('weg', !still && z.el === zoom && b.top < -vh*.35);
+    } });
+    var z = clamp(-zoom.getBoundingClientRect().top / (zoom.offsetHeight - vh) * 1.25);
+    var e = 1 - Math.pow(1 - z, 3);
+    frame.style.setProperty('--s', still ? 1 : .42 + .58*e);
+    frame.style.setProperty('--r', still ? '0deg' : (-7*(1-e))+'deg');
+    cap.style.setProperty('--o', clamp((z - .75)*4));
+    var t = title.parentNode.getBoundingClientRect();
+    if(!still && t.top < vh && t.bottom > 0) title.style.setProperty('--x', (clamp(1 - t.top/vh) * -6 + 3) + 'vw');
+    var r = jas.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
+    track.style.setProperty('--x', (-p * (track.scrollWidth - innerWidth)) + 'px');
+    var q = quote.getBoundingClientRect(), lit = clamp((vh*.85 - q.top) / (q.height + vh*.3)) * words.length;
+    words.forEach(function(w,i){ w.classList.toggle('lit', i < lit); });
+  }
+  addEventListener('scroll', scroll, {passive:true});
+  addEventListener('resize', function(){ size(); scroll(); });
+  addEventListener('load', function(){ size(); scroll(); });
+  size(); scroll();
 
-  (function(){
-    var items = document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){ items.forEach(function(el){ el.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin:'0px 0px -40px 0px' });
-    items.forEach(function(el){ io.observe(el); });
-  })();
+  /* ---- mini-demo: swipen ---- */
+  var ideas = [
+    {t:'Bowlen', s:'Wie verliest trakteert', c:'#8ea0ff', i:'<circle cx="36" cy="36" r="32"/><g fill="#8ea0ff"><circle cx="30" cy="22" r="4"/><circle cx="44" cy="20" r="4"/><circle cx="40" cy="33" r="4"/></g>'},
+    {t:'Escape room', s:'60 minuten, één sleutel', c:'#ff9d6c', i:'<circle cx="24" cy="36" r="18"/><circle cx="24" cy="36" r="6" fill="#ff9d6c"/><path d="M38 31h32v10h-6v10h-10V41H38z"/>'},
+    {t:'Kajakken', s:'Nat worden hoort erbij', c:'#6fe0c6', i:'<path d="M2 40q34 22 68 0q-34-12-68 0z"/><path d="M50 4l8 6-34 44-8-6z"/>'}
+  ];
+  var deck = document.getElementById('deck'), match = document.getElementById('match'), liked = [], cards = [];
+  function layout(){ cards.forEach(function(c,i){ var d = cards.length-1-i; c.style.transform = 'translateY('+(d*14)+'px) scale('+(1-d*.05)+') rotate('+(d?d*(d%2?3:-3):0)+'deg)'; }); }
+  function deal(){
+    cards.forEach(function(c){ c.remove(); }); cards = []; liked = []; match.classList.remove('on');
+    ideas.slice().reverse().forEach(function(d){
+      var c = document.createElement('div'); c.className = 'card'; c.style.background = d.c; c.idea = d;
+      c.innerHTML = '<svg viewBox="0 0 72 72" fill="#0b0b10" aria-hidden="true">'+d.i+'</svg><strong class="big">'+d.t+'</strong><em>'+d.s+'</em>';
+      drag(c); deck.appendChild(c); cards.push(c);
+    });
+    layout();
+  }
+  function choose(yes){
+    var c = cards.pop(); if(!c) return;
+    if(yes) liked.push(c.idea.t);
+    c.style.transform = 'translateX('+(yes?140:-140)+'%) rotate('+(yes?22:-22)+'deg)'; c.style.opacity = 0;
+    setTimeout(function(){ c.remove(); }, 450);
+    layout();
+    if(!cards.length){
+      match.querySelector('strong').textContent = liked.length ? 'Match!' : 'Niks?';
+      document.getElementById('matchtext').textContent = liked.length ? 'Als je vrienden ook ja zeggen, wordt het ' + liked[0].toLowerCase() + '.' : 'Kieskeurig. Probeer nog eens.';
+      match.classList.add('on');
+    }
+  }
+  function drag(c){
+    var x0 = null, dx = 0;
+    c.addEventListener('pointerdown', function(e){ x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = 'none'; });
+    c.addEventListener('pointermove', function(e){ if(x0 === null) return; dx = e.clientX - x0; c.style.transform = 'translateX('+dx+'px) rotate('+(dx/16)+'deg)'; });
+    function up(){ if(x0 === null) return; x0 = null; c.style.transition = ''; if(Math.abs(dx) > 80) choose(dx > 0); else layout(); }
+    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  }
+  document.getElementById('yes').onclick = function(){ choose(true); };
+  document.getElementById('no').onclick = function(){ choose(false); };
+  document.getElementById('again').onclick = deal;
+  deal();
+})();
 </script>
 </body>
 </html>
