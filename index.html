@@ -278,8 +278,9 @@ main > section, .end{ position:relative; }
     });
   });
   function fit(){
+    // meten op volle breedte en dikte, anders wordt de naam te groot berekend
+    letters.forEach(function(l){ l.w = 100; l.el.style.setProperty('--w',100); l.el.style.setProperty('--g',900); });
     lines.forEach(function(line){
-      letters.forEach(function(l){ l.el.style.setProperty('--w',100); });
       line.style.fontSize = '100px';
       var sum = 0; [].forEach.call(line.children, function(s){ sum += s.offsetWidth; });
       line.style.fontSize = Math.min(line.clientWidth / sum * 99, innerHeight * .4) + 'px';
@@ -288,6 +289,7 @@ main > section, .end{ position:relative; }
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit);
+  if(document.fonts) document.fonts.addEventListener('loadingdone', fit);
   var mx = -1e4, my = -1e4, last = 0;
   addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; last = performance.now(); }, {passive:true});
   function type(t){
