@@ -33,15 +33,6 @@ img{ display:block; max-width:100%; }
 :focus-visible{ outline:3px solid var(--lime); outline-offset:4px; }
 .big{ font-weight:900; font-stretch:62%; text-transform:uppercase; line-height:.84; letter-spacing:-.005em; }
 
-header{ position:fixed; inset:0 0 auto; z-index:30; display:flex; justify-content:space-between; align-items:center; padding:16px var(--pad); background:var(--hbg,var(--blue)); color:var(--hfg,#fff); transition:background .25s, color .25s, transform .35s; font-weight:700; font-size:.95rem; }
-header a{ text-decoration:none; }
-header nav{ display:flex; gap:clamp(16px,3vw,36px); }
-header nav a:hover{ text-decoration:underline; text-underline-offset:5px; }
-.mark{ display:inline-flex; align-items:flex-start; gap:3px; font-weight:900; font-size:1.25rem; }
-.mark i{ width:7px; height:7px; background:currentColor; margin-top:6px; }
-header.weg{ transform:translateY(-100%); }
-header:focus-within{ transform:none; }
-
 /* hero */
 .hero{ background:var(--blue); color:#fff; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:100px var(--pad) 28px; overflow:hidden; }
 .name{ flex:1; display:flex; flex-direction:column; justify-content:center; user-select:none; }
@@ -56,38 +47,65 @@ header:focus-within{ transform:none; }
 .down:hover b{ transform:rotate(90deg); }
 
 /* uitzoomend beeld */
-.zoom{ height:220vh; background:var(--blue); position:relative; }
+.zoom{ height:320vh; background:var(--blue); position:relative; }
 .zoom .pin{ position:sticky; top:0; height:100svh; overflow:hidden; display:grid; place-items:center; }
 .zoom .frame{ width:100vw; height:100svh; background:var(--wine); overflow:hidden; transform:scale(var(--s,1)) rotate(var(--r,0deg)); will-change:transform; box-shadow:0 40px 120px rgba(0,0,30,.5); }
 .zoom .frame picture, .zoom .frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
 .zoom .cap{ position:absolute; left:var(--pad); bottom:24px; font-weight:800; background:#fff; color:var(--ink); padding:10px 16px; opacity:var(--o,0); }
 
-/* vibin */
-.vibin{ background:var(--night); padding:clamp(90px,12vw,170px) var(--pad); overflow:hidden; }
-.vibin h2{ font-size:34vw; color:var(--lime); transform:translateX(var(--x,0)); }
-.duo{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,7vw,110px); align-items:center; margin-top:clamp(40px,6vw,90px); max-width:1250px; margin-inline:auto; }
-.duo h3{ font-size:clamp(2.4rem,5.4vw,5rem); margin-bottom:26px; }
-.duo p{ max-width:44ch; color:#c9cbe0; }
-.meta{ margin:28px 0 34px; font-size:.95rem; color:#fff; border-left:4px solid var(--lime); padding-left:16px; }
-.act{ display:inline-block; font-weight:800; font-size:1.15rem; text-decoration:none; border-bottom:4px solid currentColor; padding-bottom:4px; transition:padding .25s; }
-.act:hover{ padding-right:26px; }
+/* vibin: kleuren, lettertype en kaarten van vibin.be */
+@font-face{ font-family:'Jakarta'; src:url('assets/plus-jakarta-sans-latin.woff2') format('woff2'); font-weight:200 800; font-display:swap; }
+.vibin{ --v-blue:#3155ff; --v-lime:#b8f23d; --v-navy:#101426; --v-soft:#575d75; background:#f7f8fc; color:var(--v-navy); font-family:'Jakarta', system-ui, sans-serif; overflow:hidden; }
+.vibin h2, .vibin h3{ font-weight:800; letter-spacing:-.035em; line-height:.98; }
+.v-in{ max-width:1152px; margin:0 auto; padding:0 24px; }
+.v-logo{ display:flex; align-items:center; gap:10px; padding:34px 0 0; font-weight:800; font-size:1.35rem; letter-spacing:-.02em; }
+.v-logo svg{ width:34px; height:34px; }
+.duo{ display:grid; grid-template-columns:1.12fr .88fr; gap:56px; align-items:center; padding:64px 0 100px; }
+.vibin h2{ font-size:clamp(2.9rem,6.4vw,5rem); }
+.vibin h2 span{ display:block; color:var(--v-blue); }
+.sub{ max-width:42ch; margin-top:22px; color:var(--v-soft); line-height:1.65; }
+.v-note{ margin-top:18px; font-size:.85rem; font-weight:600; color:#7d8299; }
+.v-btn{ display:inline-block; margin-top:30px; background:var(--v-blue); color:#fff; font-weight:700; text-decoration:none; padding:15px 28px; border-radius:18px; box-shadow:0 12px 26px -12px rgba(49,85,255,.8); transition:transform .2s; }
+.v-btn:hover{ transform:translateY(-3px); }
 
-.play{ justify-self:center; width:min(340px,100%); text-align:center; }
-.deck{ position:relative; height:440px; }
-.card{ position:absolute; inset:0; border-radius:28px; padding:28px; display:flex; flex-direction:column; justify-content:flex-end; text-align:left; touch-action:pan-y; cursor:grab; box-shadow:0 30px 60px -20px rgba(0,0,0,.7); transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; color:var(--ink); }
+.play{ justify-self:center; width:min(310px,100%); text-align:center; position:relative; }
+.back{ position:absolute; width:180%; left:-40%; top:-14%; opacity:.09; pointer-events:none; }
+.deck{ position:relative; height:430px; }
+.card{ position:absolute; inset:0; border-radius:24px; overflow:hidden; background:#fff; text-align:left; touch-action:pan-y; cursor:grab; box-shadow:0 28px 55px -22px rgba(16,20,38,.45); transition:transform .45s cubic-bezier(.16,1,.3,1), opacity .35s; user-select:none; }
 .card:active{ cursor:grabbing; }
-.card strong{ font-size:3.4rem; }
-.card em{ font-style:normal; font-weight:700; }
-.card svg{ position:absolute; top:28px; left:28px; width:72px; height:72px; }
-.match{ position:absolute; inset:0; border-radius:28px; background:var(--lime); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px; opacity:0; pointer-events:none; transform:scale(.7); transition:.5s cubic-bezier(.2,1.5,.3,1); }
+.card .ph{ position:relative; height:56%; background:var(--v-navy); }
+.card .ph img{ width:100%; height:100%; object-fit:cover; pointer-events:none; }
+.card .ph::after{ content:''; position:absolute; inset:35% 0 0; background:linear-gradient(transparent,var(--v-navy)); }
+.chip{ position:absolute; left:12px; top:12px; background:#fff; border-radius:100px; padding:6px 13px; font-size:.8rem; font-weight:700; }
+.where{ position:absolute; z-index:1; left:14px; right:14px; bottom:12px; color:#fff; }
+.where b{ display:block; font-size:1.35rem; line-height:1.15; }
+.where small{ opacity:.9; font-size:.85rem; }
+.card .txt{ padding:16px; font-size:.9rem; color:var(--v-soft); }
+.tags{ display:flex; gap:6px; margin-bottom:10px; font-size:.8rem; font-weight:700; }
+.tags i{ font-style:normal; border-radius:100px; padding:4px 11px; background:#eef0f7; color:var(--v-navy); }
+.tags i:first-child{ background:#eef1ff; color:#1c33bd; }
+.stamp{ position:absolute; z-index:2; top:58px; padding:2px 14px; border:3px solid; border-radius:14px; background:rgba(255,255,255,.88); font-size:1.5rem; font-weight:800; opacity:0; }
+.stamp.y{ left:16px; color:var(--v-blue); transform:rotate(-13deg); }
+.stamp.n{ right:16px; color:var(--v-navy); transform:rotate(13deg); }
+.match{ position:absolute; inset:0; border-radius:24px; background:var(--v-navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:26px; opacity:0; pointer-events:none; transform:scale(.7); transition:.5s cubic-bezier(.2,1.5,.3,1); }
 .match.on{ opacity:1; transform:none; pointer-events:auto; }
-.match strong{ font-size:5rem; }
-.duo .match p{ color:var(--ink); font-weight:600; text-align:center; }
-.btns{ display:flex; justify-content:center; gap:18px; margin-top:26px; }
-.btns button, .match button{ font:800 1rem 'Archivo',sans-serif; cursor:pointer; border:2px solid #fff; background:transparent; color:#fff; border-radius:100px; padding:12px 26px; }
-.btns button:last-child{ background:var(--lime); border-color:var(--lime); color:var(--ink); }
-.match button{ border-color:var(--ink); color:var(--ink); }
-.hint{ font-size:.85rem; color:#8f93b5; margin-top:16px; }
+.match strong{ font-size:3.4rem; font-weight:800; color:var(--v-lime); letter-spacing:-.03em; }
+.badge{ position:absolute; right:-14px; top:-14px; z-index:3; background:var(--v-lime); color:var(--v-navy); font-weight:800; font-size:.85rem; border-radius:16px; padding:7px 13px; transform:rotate(6deg) scale(0); transition:transform .4s cubic-bezier(.2,1.7,.3,1); }
+.badge.on{ transform:rotate(6deg) scale(1); }
+.btns{ position:relative; display:flex; justify-content:center; gap:14px; margin-top:28px; }
+.btns button, .match button{ font:700 1rem 'Jakarta',sans-serif; cursor:pointer; border-radius:18px; padding:13px 30px; border:1px solid #e3e5ef; background:#fff; color:var(--v-navy); }
+.btns button:last-child{ background:var(--v-blue); border-color:var(--v-blue); color:#fff; }
+.match button{ background:var(--v-lime); border-color:var(--v-lime); }
+.hint{ font-size:.82rem; color:#7d8299; margin-top:14px; }
+
+.rule{ background:var(--v-navy); color:#fff; text-align:center; padding:96px 24px 104px; }
+.rule h3{ font-size:clamp(2rem,4.6vw,3.2rem); }
+.rule p{ max-width:46ch; margin:18px auto 0; color:#b7bacb; }
+.crew{ display:flex; justify-content:center; gap:14px; margin-top:44px; flex-wrap:wrap; }
+.crew i{ width:58px; height:58px; display:grid; place-items:center; border-radius:50%; font-style:normal; font-weight:700; font-size:.85rem; background:#222842; color:#8b90a8; transition:.45s cubic-bezier(.2,1.6,.3,1); transition-delay:calc(var(--i)*.22s); }
+.crew.on i{ background:var(--v-blue); color:#fff; transform:translateY(-6px); }
+.crew b{ align-self:center; background:var(--v-lime); color:var(--v-navy); border-radius:16px; padding:10px 18px; transform:scale(0); transition:transform .4s cubic-bezier(.2,1.7,.3,1) 1.3s; }
+.crew.on b{ transform:scale(1); }
 
 /* jasmien */
 .jas{ background:var(--wine); color:var(--cream); position:relative; }
@@ -130,12 +148,22 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
 @media (max-width:860px){
   .duo, .row{ grid-template-columns:1fr; }
   .hero-foot .down span{ display:none; }
-  header nav a:nth-child(2){ display:none; }
 }
+/* overgangen: panelen schuiven over elkaar */
+main > section, .end{ position:relative; }
+.panel{ border-radius:clamp(22px,3.5vw,48px) clamp(22px,3.5vw,48px) 0 0; box-shadow:0 -30px 70px -20px rgba(0,0,0,.5); }
+.vibin{ z-index:2; margin-top:-100vh; position:sticky !important; top:var(--stick,0px); }
+.jas{ z-index:3; }
+.what{ z-index:4; margin-top:-100vh; }
+.story{ z-index:5; position:sticky !important; top:var(--stick,0px); }
+.end{ z-index:6; }
+
 /* zonder beweging: alles gewoon onder elkaar */
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
   .js .line span{ animation:none; }
+  .vibin, .story{ position:relative !important; top:auto; }
+  .vibin, .what{ margin-top:0; }
   .zoom{ height:auto; } .zoom .pin{ position:static; } .zoom .cap{ opacity:1; }
   .jas{ height:auto !important; } .jas .pin{ position:static; height:auto; padding:90px 0; }
   .track{ flex-direction:column; width:auto; transform:none; }
@@ -144,11 +172,6 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
 </style>
 </head>
 <body>
-<header>
-  <a href="#top" class="mark" aria-label="JNS Studio, naar boven">JNS<i></i></a>
-  <nav aria-label="Hoofdmenu"><a href="#vibin">VIBIN</a><a href="#jasmien">Jasmien</a><a href="#contact">Contact</a></nav>
-</header>
-
 <main id="top">
 <section class="hero">
   <h1 class="name" aria-label="Kobe Janssens">
@@ -168,30 +191,39 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
   </div>
 </section>
 
-<section class="vibin" id="vibin">
-  <h2 class="big">Vibin</h2>
-  <div class="duo">
-    <div>
-      <h3 class="big">Swipen tot iedereen ja zegt.</h3>
-      <p>VIBIN is mijn eigen app om samen iets te plannen. Je groep swipet op activiteiten en er is pas een match als iedereen het ziet zitten. Daarna volgt het plan: wat, wanneer, waar, de prijs en waar mogelijk een boekingslink.</p>
-      <p class="meta">In ontwikkeling · React, TypeScript, Cloudflare Workers · 4 talen</p>
-      <a class="act" href="https://vibin.be" target="_blank" rel="noopener">Naar vibin.be</a>
-    </div>
-    <div class="play">
-      <div class="deck" id="deck">
-        <div class="match" id="match" role="status">
-          <strong class="big">Match!</strong>
-          <p id="matchtext"></p>
-          <button type="button" id="again">Nog eens</button>
-        </div>
+<section class="vibin panel" id="vibin">
+  <div class="v-in">
+    <div class="v-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><line x1="10" y1="8" x2="24" y2="40" stroke="#3155ff" stroke-width="9" stroke-linecap="round"/><line x1="38" y1="8" x2="24" y2="40" stroke="#b8f23d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="40" r="4.2" fill="#101426"/></svg>VIBIN</div>
+    <div class="duo">
+      <div>
+        <h2>Vind je vibe.<span>Maak een plan.</span></h2>
+        <p class="sub">Swipe samen door dingen om te doen. Zeggen jullie allemaal ja op hetzelfde, dan helpt VIBIN een moment kiezen en brengt je naar de boekingspagina.</p>
+        <p class="v-note">Mijn eigen app, in ontwikkeling · React, TypeScript, Cloudflare Workers</p>
+        <a class="v-btn" href="https://vibin.be" target="_blank" rel="noopener">Naar vibin.be</a>
       </div>
-      <div class="btns"><button type="button" id="no">Nee</button><button type="button" id="yes">Zin in</button></div>
-      <p class="hint">Probeer het: sleep de kaart. Dit is een mini-demo.</p>
+      <div class="play">
+        <svg class="back" viewBox="0 0 48 48" aria-hidden="true"><line x1="10" y1="8" x2="24" y2="40" stroke="#3155ff" stroke-width="9" stroke-linecap="round"/><line x1="38" y1="8" x2="24" y2="40" stroke="#b8f23d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="40" r="4.2" fill="#101426"/></svg>
+        <span class="badge" id="badge">✓ Iedereen is mee</span>
+        <div class="deck" id="deck">
+          <div class="match" id="match" role="status">
+            <strong>Match!</strong>
+            <p id="matchtext"></p>
+            <button type="button" id="again">Nog eens</button>
+          </div>
+        </div>
+        <div class="btns"><button type="button" id="no">Skip</button><button type="button" id="yes">Ja!</button></div>
+        <p class="hint">Probeer het: sleep de kaart. Dit is een demo.</p>
+      </div>
     </div>
+  </div>
+  <div class="rule">
+    <h3>Iedereen moet ja zeggen.</h3>
+    <p>Zegt één iemand nee, dan is het geen match. Niemand ziet wie het was, dus je kunt gerust eerlijk zijn over waar je echt zin in hebt.</p>
+    <div class="crew" id="crew" aria-hidden="true"><i style="--i:0">KJ</i><i style="--i:1">LP</i><i style="--i:2">SD</i><i style="--i:3">MV</i><i style="--i:4">EW</i><b>Match!</b></div>
   </div>
 </section>
 
-<section class="jas" id="jasmien">
+<section class="jas panel" id="jasmien">
   <div class="pin">
     <div class="track" id="track">
       <div class="intro">
@@ -209,20 +241,20 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
   </div>
 </section>
 
-<section class="what">
+<section class="what panel">
   <h2 class="big">Wat kan ik voor je maken?</h2>
   <div class="row"><h3 class="big">Websites</h3><p>Portfolio, bedrijfssite of boekingspagina. Ontworpen rond jouw verhaal en goed op elke gsm.</p></div>
   <div class="row"><h3 class="big">Web-apps</h3><p>Met accounts, een database, meldingen of een eigen beheerpaneel.</p></div>
   <div class="row"><h3 class="big">Onderhoud</h3><p>Ook na de livegang pas ik teksten aan, voeg ik iets toe of los ik een fout op.</p></div>
 </section>
 
-<section class="story">
+<section class="story panel">
   <blockquote id="quote">Op mijn 12e zat ik beneden in de zetel een tutorial te volgen. Ik was helemaal blij toen ik aan mama kon laten zien dat er een afbeelding op mijn webpagina stond.</blockquote>
   <p>Nu is dat maar één regel code. Dat gevoel van iets maken dat werkt, en het aan iemand kunnen tonen, is er nog altijd.</p>
 </section>
 </main>
 
-<section class="end" id="contact">
+<section class="end panel" id="contact">
   <h2 class="big">Jouw idee?</h2>
   <p>Vertel me kort wat je in gedachten hebt. Een half idee is genoeg om te beginnen.</p>
   <a class="mail" href="mailto:contact@jns-studio.be">contact@jns-studio.be</a>
@@ -276,30 +308,35 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
 
   /* ---- scroll: uitzoomen, grote titel, galerij, citaat ---- */
   var zoom = document.querySelector('.zoom'), frame = zoom.querySelector('.frame'), cap = zoom.querySelector('.cap');
-  var title = document.querySelector('.vibin h2');
+  var vib = document.getElementById('vibin'), story = document.querySelector('.story'), what = document.querySelector('.what'), end = document.getElementById('contact');
   var jas = document.getElementById('jasmien'), track = document.getElementById('track');
+  var jpin = jas.querySelector('.pin');
   var quote = document.getElementById('quote');
   quote.innerHTML = quote.textContent.split(' ').map(function(w){ return '<span>'+w+'</span>'; }).join(' ');
   var words = quote.querySelectorAll('span');
-  function size(){ if(!still) jas.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
-  var header = document.querySelector('header');
-  var zones = [['.hero','#1b3cff','#fff'],['.zoom','#1b3cff','#fff'],['.vibin','#10132a','#fff'],['.jas','#63303d','#f3e9da'],['.what','#eeece4','#0b0b10'],['.story','#eeece4','#0b0b10'],['.end','#1b3cff','#fff']]
-    .map(function(z){ return {el:document.querySelector(z[0]), bg:z[1], fg:z[2]}; });
+  function size(){
+    if(still) return;
+    jas.style.height = (track.scrollWidth - innerWidth + 2*innerHeight) + 'px';
+    [vib, story].forEach(function(el){ el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'); });
+  }
+  // het onderliggende blok wijkt naar achter terwijl het volgende eroverheen schuift
+  function cover(el, next){
+    if(still) return;
+    var c = clamp((innerHeight - next.getBoundingClientRect().top) / innerHeight);
+    el.style.transform = c ? 'scale(' + (1 - .08*c) + ')' : '';
+    el.style.filter = c ? 'brightness(' + (1 - .55*c) + ')' : '';
+  }
   function scroll(){
     var vh = innerHeight;
-    zones.forEach(function(z){ var b = z.el.getBoundingClientRect(); if(b.top <= 34 && b.bottom > 34){
-      header.style.setProperty('--hbg', z.bg); header.style.setProperty('--hfg', z.fg);
-      header.classList.toggle('weg', !still && z.el === zoom && b.top < -vh*.35);
-    } });
-    var z = clamp(-zoom.getBoundingClientRect().top / (zoom.offsetHeight - vh) * 1.25);
+    var z = clamp(-zoom.getBoundingClientRect().top / (zoom.offsetHeight - 2*vh) * 1.1);
     var e = 1 - Math.pow(1 - z, 3);
     frame.style.setProperty('--s', still ? 1 : .42 + .58*e);
     frame.style.setProperty('--r', still ? '0deg' : (-7*(1-e))+'deg');
     cap.style.setProperty('--o', clamp((z - .75)*4));
-    var t = title.parentNode.getBoundingClientRect();
-    if(!still && t.top < vh && t.bottom > 0) title.style.setProperty('--x', (clamp(1 - t.top/vh) * -6 + 3) + 'vw');
-    var r = jas.getBoundingClientRect(), p = clamp(-r.top / (r.height - vh));
+    var r = jas.getBoundingClientRect(), p = clamp(-r.top / (r.height - 2*vh));
+    cover(zoom.querySelector('.pin'), vib); cover(jpin, what);
     track.style.setProperty('--x', (-p * (track.scrollWidth - innerWidth)) + 'px');
+    cover(story.firstElementChild, end);
     var q = quote.getBoundingClientRect(), lit = clamp((vh*.85 - q.top) / (q.height + vh*.3)) * words.length;
     words.forEach(function(w,i){ w.classList.toggle('lit', i < lit); });
   }
@@ -308,19 +345,20 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
   addEventListener('load', function(){ size(); scroll(); });
   size(); scroll();
 
-  /* ---- mini-demo: swipen ---- */
+  /* ---- demo: swipen zoals in VIBIN ---- */
   var ideas = [
-    {t:'Bowlen', s:'Wie verliest trakteert', c:'#8ea0ff', i:'<circle cx="36" cy="36" r="32"/><g fill="#8ea0ff"><circle cx="30" cy="22" r="4"/><circle cx="44" cy="20" r="4"/><circle cx="40" cy="33" r="4"/></g>'},
-    {t:'Escape room', s:'60 minuten, één sleutel', c:'#ff9d6c', i:'<circle cx="24" cy="36" r="18"/><circle cx="24" cy="36" r="6" fill="#ff9d6c"/><path d="M38 31h32v10h-6v10h-10V41H38z"/>'},
-    {t:'Kajakken', s:'Nat worden hoort erbij', c:'#6fe0c6', i:'<path d="M2 40q34 22 68 0q-34-12-68 0z"/><path d="M50 4l8 6-34 44-8-6z"/>'}
+    {t:'Bowlingavond', img:'assets/vibin-bowling.jpg', chip:'Bowling', where:'Voorbeeld, Gent', price:'€12 / persoon', d:'Twee banen, huurschoenen en die ene vriend die zegt dat die niet meer geoefend heeft.'},
+    {t:'Virtual reality arena', img:'assets/vibin-vr.svg', chip:'Virtual reality', where:'Voorbeeld, Antwerpen', price:'€20 / persoon', d:'Zet een headset op en ontdek wie van de groep het eerst gilt.'}
   ];
-  var deck = document.getElementById('deck'), match = document.getElementById('match'), liked = [], cards = [];
-  function layout(){ cards.forEach(function(c,i){ var d = cards.length-1-i; c.style.transform = 'translateY('+(d*14)+'px) scale('+(1-d*.05)+') rotate('+(d?d*(d%2?3:-3):0)+'deg)'; }); }
+  var deck = document.getElementById('deck'), match = document.getElementById('match'), badge = document.getElementById('badge'), liked = [], cards = [];
+  function stamps(c, dx){ c.querySelector('.y').style.opacity = clamp(dx/90); c.querySelector('.n').style.opacity = clamp(-dx/90); }
+  function layout(){ cards.forEach(function(c,i){ var d = cards.length-1-i; c.style.transform = 'translateY('+(d*12)+'px) rotate('+(d?5:-2)+'deg)'; stamps(c,0); }); }
   function deal(){
-    cards.forEach(function(c){ c.remove(); }); cards = []; liked = []; match.classList.remove('on');
+    cards.forEach(function(c){ c.remove(); }); cards = []; liked = []; match.classList.remove('on'); badge.classList.remove('on');
     ideas.slice().reverse().forEach(function(d){
-      var c = document.createElement('div'); c.className = 'card'; c.style.background = d.c; c.idea = d;
-      c.innerHTML = '<svg viewBox="0 0 72 72" fill="#0b0b10" aria-hidden="true">'+d.i+'</svg><strong class="big">'+d.t+'</strong><em>'+d.s+'</em>';
+      var c = document.createElement('div'); c.className = 'card'; c.idea = d;
+      c.innerHTML = '<div class="ph"><img src="'+d.img+'" alt="" draggable="false"><span class="chip">'+d.chip+'</span><span class="where"><b>'+d.t+'</b><small>'+d.where+'</small></span></div>'+
+        '<div class="txt"><div class="tags"><i>'+d.price+'</i><i>Binnen</i></div>'+d.d+'</div><span class="stamp y">JA</span><span class="stamp n">SKIP</span>';
       drag(c); deck.appendChild(c); cards.push(c);
     });
     layout();
@@ -328,19 +366,20 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
   function choose(yes){
     var c = cards.pop(); if(!c) return;
     if(yes) liked.push(c.idea.t);
-    c.style.transform = 'translateX('+(yes?140:-140)+'%) rotate('+(yes?22:-22)+'deg)'; c.style.opacity = 0;
+    stamps(c, yes ? 90 : -90);
+    c.style.transform = 'translateX('+(yes?150:-150)+'%) rotate('+(yes?18:-18)+'deg)'; c.style.opacity = 0;
     setTimeout(function(){ c.remove(); }, 450);
-    layout();
+    cards.forEach(function(k,i){ var d = cards.length-1-i; k.style.transform = 'translateY('+(d*12)+'px) rotate('+(d?5:-2)+'deg)'; });
     if(!cards.length){
       match.querySelector('strong').textContent = liked.length ? 'Match!' : 'Niks?';
-      document.getElementById('matchtext').textContent = liked.length ? 'Als je vrienden ook ja zeggen, wordt het ' + liked[0].toLowerCase() + '.' : 'Kieskeurig. Probeer nog eens.';
-      match.classList.add('on');
+      document.getElementById('matchtext').textContent = liked.length ? 'Zeggen je vrienden ook ja, dan wordt het: ' + liked[0] + '.' : 'Kieskeurig. Probeer nog eens.';
+      match.classList.add('on'); badge.classList.toggle('on', liked.length > 0);
     }
   }
   function drag(c){
     var x0 = null, dx = 0;
     c.addEventListener('pointerdown', function(e){ x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = 'none'; });
-    c.addEventListener('pointermove', function(e){ if(x0 === null) return; dx = e.clientX - x0; c.style.transform = 'translateX('+dx+'px) rotate('+(dx/16)+'deg)'; });
+    c.addEventListener('pointermove', function(e){ if(x0 === null) return; dx = e.clientX - x0; c.style.transform = 'translateX('+dx+'px) rotate('+(dx/16)+'deg)'; stamps(c,dx); });
     function up(){ if(x0 === null) return; x0 = null; c.style.transition = ''; if(Math.abs(dx) > 80) choose(dx > 0); else layout(); }
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
   }
@@ -348,6 +387,10 @@ footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; f
   document.getElementById('no').onclick = function(){ choose(false); };
   document.getElementById('again').onclick = deal;
   deal();
+
+  var crew = document.getElementById('crew');
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){ crew.classList.toggle('on', es[0].isIntersecting); }, {threshold:1}).observe(crew);
+  else crew.classList.add('on');
 })();
 </script>
 </body>
