@@ -1,8 +1,8 @@
 # JNS Studio
 
-> JNS Studio bouwt websites en web-apps op maat. Opgericht door Kobe Janssens.
+> JNS Studio bouwt websites en web-apps op maat. Opgericht door Kobe Janssen.
 
-JNS Studio is de freelance webstudio van Kobe Janssens uit België. Diensten: websites op maat, web-apps en onderhoud. Uitgelicht werk: VIBIN (web-app in ontwikkeling) en het kunstportfolio van Jasmien.
+JNS Studio is de freelance webstudio van Kobe Janssen uit België. Diensten: websites op maat, web-apps en onderhoud. Uitgelicht werk: VIBIN (web-app in ontwikkeling) en het kunstportfolio van Jasmien.
 
 ## Pagina's
 
