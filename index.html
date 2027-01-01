@@ -46,12 +46,35 @@ img{ display:block; max-width:100%; }
 .down b{ display:grid; place-items:center; width:54px; height:54px; background:#fff; color:var(--blue); font-size:1.5rem; transition:transform .4s; }
 .down:hover b{ transform:rotate(90deg); }
 
-/* uitzoomend beeld */
-.zoom{ height:320vh; background:var(--blue); position:relative; }
-.zoom .pin{ position:sticky; top:0; height:100svh; overflow:hidden; display:grid; place-items:center; }
-.zoom .frame{ width:100vw; height:100svh; background:var(--wine); overflow:hidden; transform:scale(var(--s,1)) rotate(var(--r,0deg)); will-change:transform; box-shadow:0 40px 120px rgba(0,0,30,.5); }
-.zoom .frame picture, .zoom .frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
-.zoom .cap{ position:absolute; left:var(--pad); bottom:24px; font-weight:800; background:#fff; color:var(--ink); padding:10px 16px; opacity:var(--o,0); }
+/* keuze: werk bekijken mag, hoeft niet */
+.picker{ background:var(--ink); color:var(--paper); min-height:100svh; display:flex; flex-direction:column; justify-content:center; gap:34px; padding:70px var(--pad); }
+.picker > h2{ font-size:clamp(3rem,8vw,7.5rem); }
+.picker > p{ margin-top:-16px; color:#a9a9b6; }
+.doors{ display:flex; gap:18px; height:min(58svh,560px); }
+.door{ flex:1; position:relative; overflow:hidden; border:0; border-radius:28px; cursor:pointer; text-align:left; font:inherit; transition:flex .55s cubic-bezier(.2,.8,.2,1); }
+.door:hover, .door:focus-visible{ flex:1.7; }
+.door .label{ position:absolute; left:28px; right:28px; bottom:24px; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+.door .label strong{ font-size:clamp(2.6rem,5vw,5rem); }
+.door .label small{ display:block; font-size:.95rem; font-weight:600; margin-top:8px; }
+.door .go{ flex:none; width:58px; height:58px; display:grid; place-items:center; border-radius:50%; font-size:1.8rem; transition:transform .4s; }
+.door:hover .go, .door[aria-expanded="true"] .go{ transform:rotate(45deg); }
+.door img{ position:absolute; pointer-events:none; transition:transform .55s cubic-bezier(.2,.8,.2,1); }
+.door-v{ background:#f7f8fc; color:#101426; }
+.door-v img{ height:58%; width:auto; aspect-ratio:4/5; object-fit:cover; right:10%; top:8%; border-radius:20px; transform:rotate(7deg); box-shadow:0 30px 60px -20px rgba(16,20,38,.5); }
+.door-v:hover img{ transform:rotate(-3deg) scale(1.06); }
+.door-j::after{ content:''; position:absolute; inset:45% 0 0; z-index:1; }
+.door-v .go{ background:#3155ff; color:#fff; }
+.door-j{ background:var(--wine); color:var(--cream); }
+.door-j img{ inset:0; width:100%; height:100%; object-fit:cover; object-position:88% top; }
+.door-j:hover img{ transform:scale(1.06); }
+.door-j::after{ background:linear-gradient(transparent,#3a1b24 85%); }
+.door-j .go{ background:var(--butter); color:var(--wine); }
+.door[aria-expanded="true"]{ outline:4px solid var(--lime); outline-offset:3px; }
+.js .work:not(.open){ display:none; }
+.work.reveal-in{ animation:reveal .8s cubic-bezier(.7,0,.2,1) both; }
+@keyframes reveal{ from{ clip-path:circle(0 at var(--cx,50%) 0); } to{ clip-path:circle(160% at var(--cx,50%) 0); } }
+.shut{ position:fixed; left:50%; bottom:18px; z-index:30; transform:translate(-50%,120px); visibility:hidden; font:800 1rem 'Archivo',sans-serif; background:var(--ink); color:#fff; border:2px solid #fff; border-radius:100px; padding:12px 24px; cursor:pointer; white-space:nowrap; transition:transform .35s, visibility .35s; }
+.shut.on{ transform:translate(-50%,0); visibility:visible; }
 
 /* vibin: kleuren, lettertype en kaarten van vibin.be */
 @font-face{ font-family:'Jakarta'; src:url('assets/plus-jakarta-sans-latin.woff2') format('woff2'); font-weight:200 800; font-display:swap; }
@@ -146,15 +169,19 @@ img{ display:block; max-width:100%; }
 footer{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; font-size:.9rem; font-weight:600; }
 
 @media (max-width:860px){
+  .doors{ flex-direction:column; height:auto; }
+  .door, .door:hover, .door:focus-visible{ flex:none; height:34svh; min-height:240px; }
+  .door-v img{ height:56%; top:18px; right:22px; }
   .duo, .row{ grid-template-columns:1fr; }
   .hero-foot .down span{ display:none; }
 }
 /* overgangen: panelen schuiven over elkaar */
 main > section, .end{ position:relative; }
 .panel{ border-radius:clamp(22px,3.5vw,48px) clamp(22px,3.5vw,48px) 0 0; box-shadow:0 -30px 70px -20px rgba(0,0,0,.5); }
-.vibin{ z-index:2; margin-top:-100vh; position:sticky !important; top:var(--stick,0px); }
+.picker{ z-index:2; }
+.vibin{ z-index:3; }
 .jas{ z-index:3; }
-.what{ z-index:4; margin-top:-100vh; }
+.what{ z-index:4; }
 .story{ z-index:5; position:sticky !important; top:var(--stick,0px); }
 .end{ z-index:6; }
 
@@ -162,9 +189,9 @@ main > section, .end{ position:relative; }
 @media (prefers-reduced-motion:reduce){
   html{ scroll-behavior:auto; }
   .js .line span{ animation:none; }
-  .vibin, .story{ position:relative !important; top:auto; }
-  .vibin, .what{ margin-top:0; }
-  .zoom{ height:auto; } .zoom .pin{ position:static; } .zoom .cap{ opacity:1; }
+  .story{ position:relative !important; top:auto; }
+  .work.reveal-in{ animation:none; }
+  .door, .door img, .shut{ transition:none; }
   .jas{ height:auto !important; } .jas .pin{ position:static; height:auto; padding:90px 0; }
   .track{ flex-direction:column; width:auto; transform:none; }
   .js .story blockquote span{ color:var(--ink); }
@@ -184,14 +211,22 @@ main > section, .end{ position:relative; }
   </div>
 </section>
 
-<section class="zoom" id="werk" aria-label="Voorbeeld van mijn werk">
-  <div class="pin">
-    <div class="frame"><picture><source media="(max-aspect-ratio: 3/4)" srcset="assets/jasmien-mobiel.webp"><img src="assets/jasmien-desktop.webp" alt="Het portfolio van Jasmien, een website die ik bouwde" width="1600" height="1000"></picture></div>
-    <div class="cap">Portfolio Jasmien — door mij gebouwd</div>
+<section class="picker panel" id="werk">
+  <h2 class="big">Mijn werk</h2>
+  <p>Klik er een open, of scroll gewoon verder.</p>
+  <div class="doors">
+    <button type="button" class="door door-v" aria-controls="vibin" aria-expanded="false" data-name="VIBIN">
+      <img src="assets/vibin-bowling.jpg" alt="" width="800" height="533">
+      <span class="label"><span><strong class="big">VIBIN</strong><small>Mijn eigen app</small></span><span class="go" aria-hidden="true">+</span></span>
+    </button>
+    <button type="button" class="door door-j" aria-controls="jasmien" aria-expanded="false" data-name="Jasmien">
+      <img src="assets/jasmien-desktop.webp" alt="" width="1600" height="1000">
+      <span class="label"><span><strong class="big">Jasmien</strong><small>Kunstportfolio, door mij gebouwd</small></span><span class="go" aria-hidden="true">+</span></span>
+    </button>
   </div>
 </section>
 
-<section class="vibin panel" id="vibin">
+<section class="vibin work panel" id="vibin">
   <div class="v-in">
     <div class="v-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><line x1="10" y1="8" x2="24" y2="40" stroke="#3155ff" stroke-width="9" stroke-linecap="round"/><line x1="38" y1="8" x2="24" y2="40" stroke="#b8f23d" stroke-width="9" stroke-linecap="round"/><circle cx="24" cy="40" r="4.2" fill="#101426"/></svg>VIBIN</div>
     <div class="duo">
@@ -223,7 +258,7 @@ main > section, .end{ position:relative; }
   </div>
 </section>
 
-<section class="jas panel" id="jasmien">
+<section class="jas work panel" id="jasmien">
   <div class="pin">
     <div class="track" id="track">
       <div class="intro">
@@ -253,6 +288,7 @@ main > section, .end{ position:relative; }
   <p>Nu is dat maar één regel code. Dat gevoel van iets maken dat werkt, en het aan iemand kunnen tonen, is er nog altijd.</p>
 </section>
 </main>
+<button type="button" class="shut" id="shut"></button>
 
 <section class="end panel" id="contact">
   <h2 class="big">Jouw idee?</h2>
@@ -308,18 +344,16 @@ main > section, .end{ position:relative; }
   }
   if(!still) requestAnimationFrame(type);
 
-  /* ---- scroll: uitzoomen, grote titel, galerij, citaat ---- */
-  var zoom = document.querySelector('.zoom'), frame = zoom.querySelector('.frame'), cap = zoom.querySelector('.cap');
+  /* ---- scroll: galerij, citaat, overgangen ---- */
   var vib = document.getElementById('vibin'), story = document.querySelector('.story'), what = document.querySelector('.what'), end = document.getElementById('contact');
   var jas = document.getElementById('jasmien'), track = document.getElementById('track');
-  var jpin = jas.querySelector('.pin');
   var quote = document.getElementById('quote');
   quote.innerHTML = quote.textContent.split(' ').map(function(w){ return '<span>'+w+'</span>'; }).join(' ');
   var words = quote.querySelectorAll('span');
   function size(){
     if(still) return;
-    jas.style.height = (track.scrollWidth - innerWidth + 2*innerHeight) + 'px';
-    [vib, story].forEach(function(el){ el.style.setProperty('--stick', Math.min(0, innerHeight - el.offsetHeight) + 'px'); });
+    if(jas.classList.contains('open')) jas.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px';
+    story.style.setProperty('--stick', Math.min(0, innerHeight - story.offsetHeight) + 'px');
   }
   // het onderliggende blok wijkt naar achter terwijl het volgende eroverheen schuift
   function cover(el, next){
@@ -330,18 +364,48 @@ main > section, .end{ position:relative; }
   }
   function scroll(){
     var vh = innerHeight;
-    var z = clamp(-zoom.getBoundingClientRect().top / (zoom.offsetHeight - 2*vh) * 1.1);
-    var e = 1 - Math.pow(1 - z, 3);
-    frame.style.setProperty('--s', still ? 1 : .42 + .58*e);
-    frame.style.setProperty('--r', still ? '0deg' : (-7*(1-e))+'deg');
-    cap.style.setProperty('--o', clamp((z - .75)*4));
-    var r = jas.getBoundingClientRect(), p = clamp(-r.top / (r.height - 2*vh));
-    cover(zoom.querySelector('.pin'), vib); cover(jpin, what);
-    track.style.setProperty('--x', (-p * (track.scrollWidth - innerWidth)) + 'px');
+    if(jas.classList.contains('open')){
+      var r = jas.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - vh));
+      track.style.setProperty('--x', (-p * (track.scrollWidth - innerWidth)) + 'px');
+    }
+    var open = document.querySelector('.work.open'), o = open && open.getBoundingClientRect();
+    shut.classList.toggle('on', !!o && o.top < vh*.5 && o.bottom > vh*.5);
     cover(story.firstElementChild, end);
     var q = quote.getBoundingClientRect(), lit = clamp((vh*.85 - q.top) / (q.height + vh*.3)) * words.length;
     words.forEach(function(w,i){ w.classList.toggle('lit', i < lit); });
   }
+  /* ---- werk openen en sluiten ---- */
+  var doors = document.querySelectorAll('.door'), shut = document.getElementById('shut'), picker = document.getElementById('werk'), active = null;
+  function go(el){ el.scrollIntoView({behavior: still ? 'auto' : 'smooth', block:'start'}); }
+  function close(){
+    if(!active) return;
+    var door = active; active = null;
+    document.getElementById(door.getAttribute('aria-controls')).classList.remove('open', 'reveal-in');
+    door.setAttribute('aria-expanded', 'false');
+    shut.classList.remove('on');
+  }
+  function back(e){
+    var door = active; close();
+    picker.scrollIntoView({behavior:'instant', block:'start'});
+    if(door && e && e.type === 'keydown') door.focus({preventScroll:true});
+    scroll();
+  }
+  doors.forEach(function(door){
+    door.addEventListener('click', function(){
+      if(active === door){ close(); return; }
+      close(); active = door;
+      var el = document.getElementById(door.getAttribute('aria-controls')), b = door.getBoundingClientRect();
+      el.style.setProperty('--cx', (b.left + b.width/2) + 'px');
+      el.classList.add('open', 'reveal-in');
+      door.setAttribute('aria-expanded', 'true');
+      shut.textContent = 'Sluit ' + door.dataset.name + ' ✕';
+      size(); scroll(); go(el);
+    });
+  });
+  document.querySelectorAll('.work').forEach(function(el){ el.addEventListener('animationend', function(e){ if(e.target === el) el.classList.remove('reveal-in'); }); });
+  shut.addEventListener('click', back);
+  addEventListener('keydown', function(e){ if(e.key === 'Escape') back(); });
+
   addEventListener('scroll', scroll, {passive:true});
   addEventListener('resize', function(){ size(); scroll(); });
   addEventListener('load', function(){ size(); scroll(); });
